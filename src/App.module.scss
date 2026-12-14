@@ -1,0 +1,23 @@
+.main {
+  outline: none;
+}
+
+/* Off screen until it gets keyboard focus, then it appears at the top. */
+.skipLink {
+  position: fixed;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 20;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration) var(--ease-out);
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}

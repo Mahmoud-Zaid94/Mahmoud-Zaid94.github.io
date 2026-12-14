@@ -1,0 +1,111 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/buttons' as *;
+
+.card {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  overflow: hidden;
+  padding: var(--space-6) var(--space-4);
+
+  @include up('sm') {
+    padding-inline: var(--space-6);
+  }
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgb(139 124 255 / 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, rgb(200 245 96 / 0.1), transparent 70%),
+    var(--color-surface);
+
+  @include up('md') {
+    padding: var(--space-8);
+  }
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+
+  :global(:lang(ar)) & {
+    letter-spacing: 0;
+  }
+}
+
+.intro {
+  max-width: 36rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  /* Small enough on a phone for the address to stay on one line. */
+  font-size: clamp(1rem, 0.6rem + 1.6vw, 1.5rem);
+  font-weight: 600;
+  /* Long addresses may break on very small screens instead of overflowing. */
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  /* On a phone the icon would push the address onto two lines. */
+  svg {
+    display: none;
+
+    @include up('sm') {
+      display: block;
+    }
+  }
+}
+
+.copy {
+  @include button-secondary;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.cv {
+  @include button-primary;
+  text-align: start;
+
+  > span {
+    display: grid;
+  }
+}
+
+.cvNote {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.link {
+  @include button-secondary;
+}

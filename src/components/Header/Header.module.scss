@@ -1,0 +1,179 @@
+@use '../../styles/breakpoints' as *;
+
+.header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  height: var(--header-height);
+  background-color: rgb(10 11 15 / 0.72);
+  border-block-end: 1px solid rgb(255 255 255 / 0.06);
+  /* The page shows through, blurred, as it scrolls underneath. */
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--container);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+
+  @include up('md') {
+    gap: var(--space-5);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+  font-family: 'Space Grotesk Variable', sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  /* "MZ" stays MZ in Arabic too: the initials of the Latin name. */
+  direction: ltr;
+}
+
+/* On small screens only the MZ shows, but the name stays in the link for screen
+   readers (display: none would leave the link without a name). */
+.brandName {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+
+  @include up('sm') {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+.nav {
+  margin-inline-start: auto;
+}
+
+/* The menu button: small screens only. */
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  @include up('md') {
+    display: none;
+  }
+}
+
+/* Small screens: hidden until the menu opens, then a panel under the header. */
+.links {
+  display: none;
+
+  .open & {
+    position: fixed;
+    inset-block-start: var(--header-height);
+    inset-inline: 0;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5) var(--space-6);
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6);
+    animation: menu-in var(--duration) var(--ease-out);
+  }
+
+  /* Wide screens: always shown, in a row. */
+  @include up('md') {
+    display: flex;
+    gap: var(--space-1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--duration) var(--ease-out),
+    background-color var(--duration) var(--ease-out);
+
+  &:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-raised);
+  }
+
+  /* The section you're reading. */
+  &[aria-current='true'] {
+    color: var(--color-accent);
+  }
+
+  /* Bigger targets inside the open menu, easier to tap. */
+  .open & {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--text-lg);
+  }
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease-out);
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* The Arabic label uses the Arabic font even on the English page, and the other way round. */
+  span:lang(ar) {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  span:lang(en) {
+    font-family: 'Inter Variable', sans-serif;
+  }
+}

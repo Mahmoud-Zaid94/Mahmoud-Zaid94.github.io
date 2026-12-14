@@ -1,0 +1,70 @@
+@use '../../styles/breakpoints' as *;
+
+.grid {
+  display: grid;
+  gap: var(--space-7);
+
+  @include up('lg') {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 42rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+
+  /* The first paragraph is the one people read: give it more weight. */
+  p:first-child {
+    color: var(--color-text);
+  }
+}
+
+.facts {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.factsTitle {
+  margin-block-end: var(--space-4);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  :global(:lang(ar)) & {
+    letter-spacing: 0;
+  }
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+
+  &:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    font-weight: 500;
+  }
+}

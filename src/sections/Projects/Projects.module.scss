@@ -1,0 +1,103 @@
+@use '../../styles/breakpoints' as *;
+@use '../../styles/buttons' as *;
+
+.list {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-7);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+
+  @include up('lg') {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+    gap: var(--space-7);
+    padding: var(--space-6);
+
+    /* Every second project puts its screenshot on the other side. */
+    &:nth-child(even) .frame {
+      order: 1;
+    }
+  }
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+}
+
+.frameBar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-block-end: 1px solid var(--color-border);
+
+  span {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--color-border);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Show the top of tall screenshots, not a squashed whole page. */
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.tagline {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.name {
+  font-size: var(--text-2xl);
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-3);
+
+  li {
+    display: flex;
+    gap: var(--space-3);
+  }
+}
+
+.check {
+  flex-shrink: 0;
+  margin-block-start: 0.2rem;
+  color: var(--color-accent);
+}
+
+.repo {
+  @include button-secondary;
+  justify-self: start;
+  margin-block-start: var(--space-2);
+}

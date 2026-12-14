@@ -1,0 +1,68 @@
+.timeline {
+  --rail: 1.75rem;
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  max-width: 50rem;
+  margin-block-start: var(--space-7);
+  padding-inline-start: var(--rail);
+
+  /* The line. Logical properties put it on the left in English, the right in Arabic. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem 0;
+    inset-inline-start: 0.4rem;
+    width: 2px;
+    background: linear-gradient(
+      var(--color-accent),
+      var(--color-violet) 60%,
+      transparent
+    );
+  }
+}
+
+.item {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-start: calc(var(--rail) * -1);
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.period {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.role {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.company {
+  margin-block-start: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  padding-inline-start: 1.1rem;
+  color: var(--color-text-muted);
+  list-style: disc;
+
+  li::marker {
+    color: var(--color-violet);
+  }
+}
