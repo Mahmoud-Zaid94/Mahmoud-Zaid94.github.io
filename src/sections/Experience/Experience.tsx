@@ -8,7 +8,7 @@ export function Experience() {
   return (
     <Section id="experience" title={t.experience.title} intro={t.experience.intro}>
       {/* Newest first. A line runs down the start side, with a dot for each job. */}
-      <ol className={styles.timeline}>
+      <ol role="list" className={styles.timeline}>
         {/* Keyed by position: the role and dates change with the language, the order doesn't. */}
         {t.experience.items.map((job, index) => (
           <li key={index} className={styles.item} data-reveal>

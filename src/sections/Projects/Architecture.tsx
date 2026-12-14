@@ -14,7 +14,7 @@ export function Architecture() {
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>{title}</figcaption>
       <div className={styles.diagram}>
-        <ol className={styles.flow}>
+        <ol role="list" className={styles.flow}>
           {nodes.map((node, index) => (
             <li key={node.name} className={styles.step}>
               <Node name={node.name} note={node.note} />

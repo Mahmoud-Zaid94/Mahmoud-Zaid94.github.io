@@ -6,6 +6,8 @@
   max-width: 50rem;
   margin-block-start: var(--space-7);
   padding-inline-start: var(--rail);
+  /* The dots mark each job: no "1. 2. 3." from the browser behind them. */
+  list-style: none;
 
   /* The line. Logical properties put it on the left in English, the right in Arabic. */
   &::before {

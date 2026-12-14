@@ -32,6 +32,7 @@
 .flow {
   display: grid;
   gap: var(--gap);
+  list-style: none;
 
   @include up('md') {
     grid-column: 1 / -1;
